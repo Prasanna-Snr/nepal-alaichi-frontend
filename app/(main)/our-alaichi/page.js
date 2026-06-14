@@ -37,15 +37,19 @@ export default async function OurAlaichiPage() {
         <div className="grid-5">
           {products.length === 0 && <p style={{ color: 'var(--text3)', fontSize: 14 }}>No products available yet.</p>}
           {products.map((p) => (
-            <Link key={p.id} href={`/our-alaichi/${p.id}`} className="product-card" style={{ textDecoration: 'none', display: 'block' }}>
-              {p.image_url
-                // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={p.image_url} alt={p.title} className="product-img" style={{ objectFit: 'cover', width: '100%' }} />
-                : <div className="product-img" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text3)', fontSize: 12 }}>No image</div>
-              }
-              <div className="product-title">{p.title}</div>
-              {p.description && <div style={{ fontSize: 12, color: 'var(--text2)', padding: '0 10px', textAlign: 'left', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.description}</div>}
-              <div className="product-price">NPR {p.price}</div>
+            <Link key={p.id} href={`/our-alaichi/${p.id}`} className="product-card" style={{ textDecoration: 'none' }}>
+              <div className="product-img">
+                {p.image_url
+                  // eslint-disable-next-line @next/next/no-img-element
+                  ? <img src={p.image_url} alt={p.title} />
+                  : 'No image'
+                }
+              </div>
+              <div className="product-card-body">
+                <div className="product-title">{p.title}</div>
+                {p.description && <div className="product-desc">{p.description}</div>}
+                <div className="product-price">NPR {p.price}</div>
+              </div>
             </Link>
           ))}
         </div>

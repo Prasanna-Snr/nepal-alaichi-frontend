@@ -1,5 +1,7 @@
 import Link from 'next/link';
 
+import BlogSection from './BlogSection';
+
 export const metadata = {
   title: 'Home — Premium Himalayan Black Cardamom',
   description:
@@ -140,21 +142,7 @@ export default async function HomePage() {
       {/* --- BLOG / KNOWLEDGE HUB SECTION --- */}
       <section className="blog-section">
         <h2 className="section-title">{data.blogSectionTitle}</h2>
-        <div className="blog-grid">
-          {blogs.map((post) => (
-            <div className="blog-card" key={post.id}>
-              {post.image_url && (
-                <div className="blog-img" style={{ backgroundImage: `url('${post.image_url}')` }} />
-              )}
-              <div className="blog-content">
-                <div className="blog-meta">{catMap[post.category_id] ?? ''}</div>
-                <h3 className="blog-title">{post.title}</h3>
-                <p className="blog-desc" style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{post.description}</p>
-                <a href="#" className="blog-link">पूरा लेख पढ्नुहोस् →</a>
-              </div>
-            </div>
-          ))}
-        </div>
+        <BlogSection blogs={blogs} catMap={catMap} />
       </section>
     </>
   );
